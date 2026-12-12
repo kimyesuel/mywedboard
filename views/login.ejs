@@ -1,29 +1,130 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>로그인</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6fa;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-box {
+            width: 350px;
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #23395d;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        td {
+            padding: 10px 5px;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 11px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #23395d;
+        }
+
+        input[type="reset"],
+        input[type="submit"] {
+            width: 48%;
+            padding: 11px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        input[type="reset"] {
+            background-color: #e5e8ef;
+            color: #333;
+        }
+
+        input[type="submit"] {
+            background-color: #23395d;
+            color: white;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #3b5b8a;
+        }
+
+        .join {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #23395d;
+            text-decoration: none;
+        }
+
+        .join:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
+
 <body>
-    <h1> 로그인 </h1>
-    <form name="login" action="" method="post">
-        <table> 
-            <tr>
-                <td>아이디</td>
-                <td><input type="text" name="userid" placeholder="아이디 입력" required></td>
-            </tr>
-        <tr>
-                <td>암호</td>
-                <td><input type="password" name="passwd" placeholder="암호 입력" required></td>
-            </tr>
-        
-        <tr>
-                <td colspan="2"><input type="reset" value="초기화"><input type="submit" value="로그인"></td>
-            </tr>
-        </table>
+    <div class="login-box">
+        <h1>로그인</h1>
+
+        <form name="login" action="" method="post">
+            <table>
+                <tr>
+                    <td>아이디</td>
+                    <td>
+                        <input type="text" name="userid"
+                        placeholder="아이디 입력" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>암호</td>
+                    <td>
+                        <input type="password" name="passwd"
+                        placeholder="암호 입력" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        <input type="reset" value="초기화">
+                        <input type="submit" value="로그인">
+                    </td>
+                </tr>
+            </table>
         </form>
-        <!--과제추가-->
-                <a href="/users/reg">회원가입</a>
+
+        <a class="join" href="/users/reg">회원가입</a>
+    </div>
 </body>
 </html>

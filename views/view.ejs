@@ -1,22 +1,120 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> 글보기 </title>
-</head>
-<style>
-    table {width : 500px;}
+    <title>글보기</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 600px;
+            max-width: 100%;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            box-sizing: border-box;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .info-table td {
+            padding: 13px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-table td:first-child {
+            width: 90px;
+            font-weight: bold;
+            color: #555;
+            background-color: #f8f9fb;
+        }
+
+        .content {
+            min-height: 150px;
+            padding: 18px;
+            line-height: 1.7;
+            white-space: normal;
+            word-break: break-all;
+        }
+
+        .like-area {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        button {
+            padding: 9px 18px;
+            border: none;
+            border-radius: 6px;
+            background-color: #fce8ed;
+            color: #d94b6a;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: #f8d5df;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .buttons a {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            background-color: #e9edf3;
+            color: #333;
+        }
+
+        .buttons a:hover {
+            background-color: #d9e0ea;
+        }
+
+        .buttons .edit {
+            background-color: #dceafe;
+            color: #2459a6;
+        }
+
+        .buttons .delete {
+            background-color: #fde2e2;
+            color: #b83232;
+        }
     </style>
+</head>
+
 <body>
-    <h1> 글보기 </h1>
-    
-        <table> 
+    <div class="container">
+        <h1>글보기</h1>
+
+        <table class="info-table">
             <tr>
                 <td>작성자</td>
                 <td><%= row.userid %></td>
             </tr>
-        <tr>
+            <tr>
                 <td>제목</td>
                 <td><%= row.title %></td>
             </tr>
@@ -24,32 +122,33 @@
                 <td>작성일</td>
                 <td><%= row.reg_date %></td>
             </tr>
-        <tr>
+            <tr>
                 <td>조회</td>
                 <td><%= row.hit %></td>
             </tr>
-        
-        <tr>
-               <td> 내용 </td>
-               <!-- %=을 %-로 수정하면 html 출력-->
-               <!---- %- include('file') %-->
-               <td><%- row.content %></td>
+            <tr>
+                <td>내용</td>
+                <td class="content"><%- row.content %></td>
             </tr>
         </table>
 
-       <table>
-        
-           <% if(isWriter) { %>
-<tr>
-    <td width="50%"><a href="/board/edit/<%= row.idx %>">[수정]</a></td>
-    <td><a href="/board/del/<%= row.idx %>">[삭제]</a></td>
-</tr>
-<% } %> 
-        
+        <div class="like-area">
+            <form action="/board/like/<%= row.idx %>?page=<%= page %>" method="post">
+                <button type="submit">
+                    <%= isLiked ? '♥ 좋아요 취소' : '♡ 좋아요' %>
+                </button>
+                좋아요 <%= likeCount %>
+            </form>
+        </div>
 
-    <tr>
-        <td colspan="2"><a href="/board/list<%= page %>">[목록]</a></td>
-        </tr>
-        </table>
+        <div class="buttons">
+            <% if(isWriter) { %>
+                <a class="edit" href="/board/edit/<%= row.idx %>">수정</a>
+                <a class="delete" href="/board/del/<%= row.idx %>">삭제</a>
+            <% } %>
+
+            <a href="/board/list<%= page %>">목록</a>
+        </div>
+    </div>
 </body>
 </html>
